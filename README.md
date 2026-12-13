@@ -27,7 +27,7 @@ Désactiver le menu sur la touche SUPER seule (il s'ouvrait à chaque raccourci)
     sed -i 's/^hl.bind(mainMod .. " + Super_L"/-- &/' ~/.config/hypr/hyprland.lua
 
 
-
+    sed -i '/class = "Spotify"/,/})/s/^  fullscreen = true,/  -- fullscreen = true,/' ~/.config/hypr/hyprland.lua
 
 
 
