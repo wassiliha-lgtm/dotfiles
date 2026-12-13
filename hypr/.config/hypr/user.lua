@@ -73,3 +73,17 @@ for i, key in ipairs(azerty) do
   hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 hl.bind("SUPER + Space", hl.dsp.exec_cmd("qs ipc call menu toggle"))
+
+-- Spotify (SUPER + M) : lance spotify-launcher, ou affiche/cache Spotify s'il tourne déjà
+hl.bind("SUPER + M", hl.dsp.exec_cmd([[pgrep -x spotify >/dev/null && hyprctl dispatch "hl.dsp.workspace.toggle_special('spotify')" || spotify-launcher]]))
+
+-- Navigateur (SUPER + W) : Firefox au lieu de Zen
+hl.bind("SUPER + W", hl.dsp.exec_cmd("firefox"))
+
+-- Spotify : flottant et centré sur son espace spécial
+hl.window_rule({
+  match  = { class = "Spotify" },
+  float  = true,
+  size   = { "(monitor_w*0.6)", "(monitor_h*0.7)" },
+  center = true,
+})
