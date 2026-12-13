@@ -16,7 +16,7 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
 3. Récupérer et lier mes dotfiles :
 
         sudo pacman -S --needed git stow
-        git clone https://github.com/wassiliha-ltgm/dotfiles ~/dotfiles
+        git clone https://github.com/wassiliha-lgtm/dotfiles ~/dotfiles
         cd ~/dotfiles
         stow hypr
 
