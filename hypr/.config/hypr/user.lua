@@ -90,3 +90,5 @@ hl.window_rule({
 
 -- Sélecteur de fonds d'écran : skwd-wall (remplace celui d'Unit-4)
 hl.bind("SUPER + P", hl.dsp.exec_cmd("skwd-wall-v2"))
+-- Thème suivant (script ~/.local/bin/theme)
+hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("~/.local/bin/theme suivant"))
