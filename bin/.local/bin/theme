@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# theme <nom|suivant> : change de thème à chaud (look skwd-wall + fond d'écran)
+# theme <nom|suivant> : change de thème à chaud (look skwd-wall, fond d'écran, curseur)
 set -euo pipefail
 
 THEMES="$HOME/dotfiles/themes"
@@ -28,6 +28,16 @@ fi
 
 skwd-helm import "$THEMES/$nom" --replace   # apparence et palette du thème
 skwd-helm random --tag "$nom"               # un fond étiqueté avec le nom du thème
+
+# Curseur du thème (facultatif) : fichier "curseur" contenant "NOM TAILLE"
+if [[ -f "$THEMES/$nom/curseur" ]]; then
+  read -r curseur taille < "$THEMES/$nom/curseur"
+  hyprctl setcursor "$curseur" "$taille" > /dev/null
+  # Pour les applis GTK, qui lisent leur propre réglage
+  gsettings set org.gnome.desktop.interface cursor-theme "$curseur" 2>/dev/null || true
+  gsettings set org.gnome.desktop.interface cursor-size "$taille" 2>/dev/null || true
+fi
+
 echo "$nom" > "$ACTUEL"                     # retenir le thème en cours
 
 notify-send "Thème" "« $nom » appliqué" 2>/dev/null || true
