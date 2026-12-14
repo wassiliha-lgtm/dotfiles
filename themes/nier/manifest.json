@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "name": "nier",
+  "created_by": "1.0.0-beta.29",
+  "wallpaper": "we:3370810011",
+  "assets": [
+    {
+      "kind": "we",
+      "key": "we:3370810011"
+    }
+  ]
+}

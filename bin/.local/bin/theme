@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# theme <nom> : change de thème à chaud (look skwd-wall + fond d'écran)
+set -euo pipefail
+
+THEMES="$HOME/dotfiles/themes"
+nom="${1:-}"
+
+# Sans nom, ou avec un nom inconnu : afficher l'aide et la liste des thèmes
+if [[ -z "$nom" || ! -d "$THEMES/$nom" ]]; then
+  echo "Usage : theme <nom>"
+  echo "Thèmes disponibles :"
+  ls "$THEMES"
+  exit 1
+fi
+
+skwd-helm import "$THEMES/$nom" --replace   # apparence et palette du thème
+skwd-helm random --tag "$nom"               # un fond étiqueté avec le nom du thème
+echo "$nom" > "$HOME/.cache/theme-actuel"   # retenir le thème en cours
+
+echo "Thème « $nom » appliqué."
