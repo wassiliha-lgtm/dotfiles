@@ -87,3 +87,6 @@ hl.window_rule({
   size   = { "(monitor_w*0.6)", "(monitor_h*0.7)" },
   center = true,
 })
+
+-- Sélecteur de fonds d'écran : skwd-wall (remplace celui d'Unit-4)
+hl.bind("SUPER + P", hl.dsp.exec_cmd("skwd-wall-v2"))
