@@ -19,6 +19,8 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
         git clone https://github.com/wassiliha-lgtm/dotfiles ~/dotfiles
         cd ~/dotfiles
         stow hypr
+	stow fontconfig
+        stow --no-folding systemd
 
 ## À refaire après chaque (ré)installation d'Unit-4
 
