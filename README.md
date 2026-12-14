@@ -21,7 +21,9 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
         stow hypr
 	stow fontconfig
         stow --no-folding systemd
-
+	stow --no-folding bin
+        stow --no-folding icons
+        fish -c 'fish_add_path ~/.local/bin'
 ## À refaire après chaque (ré)installation d'Unit-4
 
 Désactiver le menu sur la touche SUPER seule (il s'ouvrait à chaque raccourci) :
