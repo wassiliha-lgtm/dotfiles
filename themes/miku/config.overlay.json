@@ -1,0 +1,16 @@
+{
+  "components": {
+    "wallpaperSelector": {
+      "activeLayout": "Ma disposition",
+      "savedLayouts": [
+        {
+          "name": "Ma disposition",
+          "values": {}
+        }
+      ]
+    }
+  },
+  "theme": {
+    "mode": "dark"
+  }
+}
