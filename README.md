@@ -34,6 +34,18 @@ Désactiver le menu sur la touche SUPER seule (il s'ouvrait à chaque raccourci)
     sed -i '/class = "Spotify"/,/})/s/^  fullscreen = true,/  -- fullscreen = true,/' ~/.config/hypr/hyprland.lua
 
 
+## Curseurs à installer à la main (non inclus : œuvres d'autres artistes)
+
+Dans `~/.local/share/icons/` :
+- `Bibata-Modern-Ice` (thème miku, en attendant un curseur Miku fonctionnel)
+- `saber-honkai-cursors` (futur thème Fate)
+- `Femme_Soule` (futur thème Femme Soule) : par @Erminest, téléchargement officiel sur https://vgen.co/ErminestFemme_Soule/ (usage personnel uniquement, ne pas redistribuer)
+
+Le curseur `YoRHa` (thème nier) est inclus et reconstructible avec `cursors-src/yorha/build.sh`.
+
+
+
+
 
 
 Get loose, swayin' side to side, to live so stiff is suicide
