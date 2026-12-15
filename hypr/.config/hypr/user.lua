@@ -93,16 +93,31 @@ hl.bind("SUPER + P", hl.dsp.exec_cmd("skwd-wall-v2"))
 -- Thème suivant (script ~/.local/bin/theme)
 hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("~/.local/bin/theme suivant"))
 -- Réglages Hyprland du thème en cours :
--- lit ~/.cache/theme-actuel, puis charge ~/dotfiles/themes/<nom>/hypr.lua
+
+-- Thème en cours : lit ~/.cache/theme-actuel, puis
+--   1. charge ~/dotfiles/themes/<nom>/hypr.lua (contours, arrondis…)
+--   2. lit ~/dotfiles/themes/<nom>/curseur ("NOM TAILLE") et l'impose dès le démarrage
 local home = os.getenv("HOME")
 local actuel = io.open(home .. "/.cache/theme-actuel", "r")
 if actuel then
   local nom = actuel:read()
   actuel:close()
-  local fichier = home .. "/dotfiles/themes/" .. nom .. "/hypr.lua"
-  local present = io.open(fichier, "r")
+  local dossier = home .. "/dotfiles/themes/" .. nom
+
+  local present = io.open(dossier .. "/hypr.lua", "r")
   if present then
     present:close()
-    pcall(dofile, fichier)   -- pcall : une erreur dans le fichier du thème ne casse pas toute la config
+    pcall(dofile, dossier .. "/hypr.lua")   -- une erreur dans le thème ne casse pas toute la config
+  end
+
+  local fichier_curseur = io.open(dossier .. "/curseur", "r")
+  if fichier_curseur then
+    local ligne = fichier_curseur:read() or ""
+    fichier_curseur:close()
+    local nom_curseur, taille = ligne:match("(%S+)%s+(%d+)")
+    if nom_curseur then
+      hl.env("XCURSOR_THEME", nom_curseur)   -- remplace le Bibata imposé par le système
+      hl.env("XCURSOR_SIZE", taille)
+    end
   end
 end

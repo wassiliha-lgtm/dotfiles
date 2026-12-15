@@ -1,0 +1,14 @@
+[Unit]
+Description=Réappliquer le thème en cours à l'ouverture de session (curseur, look, fond)
+PartOf=hyprland-session.target
+After=hyprland-session.target skwd-walld.service
+Wants=skwd-walld.service
+
+[Service]
+Type=oneshot
+# Laisser Hyprland et skwd-wall finir de démarrer
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=/usr/bin/bash -c '%h/.local/bin/theme "$(cat %h/.cache/theme-actuel)"'
+
+[Install]
+WantedBy=hyprland-session.target
