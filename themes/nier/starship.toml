@@ -1,0 +1,25 @@
+# Invite NieR : sobre, beige et noir, losanges
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = true
+format = """
+[◆ ](fg:#c8c3a8)$directory$git_branch$git_status$cmd_duration
+[▶ ](bold fg:#c8c3a8)"""
+
+[directory]
+style = "fg:#c8c3a8"
+truncation_length = 3
+format = "[$path]($style) "
+
+[git_branch]
+symbol = ""
+style = "fg:#8b8670"
+format = "[// $branch]($style) "
+
+[git_status]
+style = "fg:#b05a4a"
+format = "[$all_status$ahead_behind]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "fg:#8b8670"
+format = "[$duration]($style) "

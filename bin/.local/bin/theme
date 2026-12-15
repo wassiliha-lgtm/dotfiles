@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# theme <nom|suivant> : change de thème à chaud (Hyprland, look skwd-wall, fond d'écran, curseur)
+# theme <nom|suivant> : change de thème à chaud
+# (forme Hyprland, look skwd-wall, fond d'écran, curseur, logo fastfetch, invite Starship)
 set -euo pipefail
 
 THEMES="$HOME/dotfiles/themes"
@@ -40,6 +41,17 @@ if [[ -f "$THEMES/$nom/curseur" ]]; then
   # Pour les applis GTK, qui lisent leur propre réglage
   gsettings set org.gnome.desktop.interface cursor-theme "$curseur" 2>/dev/null || true
   gsettings set org.gnome.desktop.interface cursor-size "$taille" 2>/dev/null || true
+fi
+
+# Logo fastfetch du thème (facultatif, hors Git) : ~/assets-perso/fastfetch/<nom>.png
+LOGO="$HOME/assets-perso/fastfetch/$nom.png"
+if [[ -f "$LOGO" ]]; then
+  ln -sf "$LOGO" "$HOME/.cache/fastfetch-logo.png"
+fi
+
+# Invite Starship du thème (facultatif) : themes/<nom>/starship.toml
+if [[ -f "$THEMES/$nom/starship.toml" ]]; then
+  ln -sf "$THEMES/$nom/starship.toml" "$HOME/.cache/starship.toml"
 fi
 
 notify-send "Thème" "« $nom » appliqué" 2>/dev/null || true

@@ -1,0 +1,25 @@
+# Invite Miku : turquoise, touches de rose
+"$schema" = 'https://starship.rs/config-schema.json'
+add_newline = true
+format = """
+[♪ ](fg:#39c5bb)$directory$git_branch$git_status$cmd_duration
+[❯ ](bold fg:#39c5bb)"""
+
+[directory]
+style = "bold fg:#86d6bf"
+truncation_length = 3
+format = "[$path]($style) "
+
+[git_branch]
+symbol = ""
+style = "fg:#a9cbe3"
+format = "[sur $branch]($style) "
+
+[git_status]
+style = "fg:#e86ba7"
+format = "[$all_status$ahead_behind]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "fg:#a9cbe3"
+format = "[$duration]($style) "

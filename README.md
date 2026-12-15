@@ -23,7 +23,11 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
         stow --no-folding systemd
 	stow --no-folding bin
         stow --no-folding icons
-        fish -c 'fish_add_path ~/.local/bin'
+        stow --no-folding fish fastfetch
+
+
+
+	fish -c 'fish_add_path ~/.local/bin'
 ## À refaire après chaque (ré)installation d'Unit-4
 
 Désactiver le menu sur la touche SUPER seule (il s'ouvrait à chaque raccourci) :
@@ -35,12 +39,13 @@ Désactiver le menu sur la touche SUPER seule (il s'ouvrait à chaque raccourci)
 
 
 ## Curseurs à installer à la main (non inclus : œuvres d'autres artistes)
+## Logos fastfetch (non inclus : images d'autres artistes)
 
+Une image par thème dans `~/assets-perso/fastfetch/<nom>.png` (par exemple `miku.png`, `nier.png`).
 Dans `~/.local/share/icons/` :
-- `Bibata-Modern-Ice` (thème miku, en attendant un curseur Miku fonctionnel)
 - `saber-honkai-cursors` (futur thème Fate)
 - `Femme_Soule` (futur thème Femme Soule) : par @Erminest, téléchargement officiel sur https://vgen.co/ErminestFemme_Soule/ (usage personnel uniquement, ne pas redistribuer)
-
+- `miku-cursor-linux` (thème miku) : par supermariofps, d'après un pack de petit devil, sur store.kde.org (usage personnel)
 Le curseur `YoRHa` (thème nier) est inclus et reconstructible avec `cursors-src/yorha/build.sh`.
 
 
