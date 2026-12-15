@@ -92,3 +92,17 @@ hl.window_rule({
 hl.bind("SUPER + P", hl.dsp.exec_cmd("skwd-wall-v2"))
 -- Thème suivant (script ~/.local/bin/theme)
 hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("~/.local/bin/theme suivant"))
+-- Réglages Hyprland du thème en cours :
+-- lit ~/.cache/theme-actuel, puis charge ~/dotfiles/themes/<nom>/hypr.lua
+local home = os.getenv("HOME")
+local actuel = io.open(home .. "/.cache/theme-actuel", "r")
+if actuel then
+  local nom = actuel:read()
+  actuel:close()
+  local fichier = home .. "/dotfiles/themes/" .. nom .. "/hypr.lua"
+  local present = io.open(fichier, "r")
+  if present then
+    present:close()
+    pcall(dofile, fichier)   -- pcall : une erreur dans le fichier du thème ne casse pas toute la config
+  end
+end

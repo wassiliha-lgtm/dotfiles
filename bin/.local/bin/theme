@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# theme <nom|suivant> : change de thème à chaud (look skwd-wall, fond d'écran, curseur)
+# theme <nom|suivant> : change de thème à chaud (Hyprland, look skwd-wall, fond d'écran, curseur)
 set -euo pipefail
 
 THEMES="$HOME/dotfiles/themes"
@@ -26,10 +26,14 @@ if [[ -z "$nom" || ! -d "$THEMES/$nom" ]]; then
   exit 1
 fi
 
+echo "$nom" > "$ACTUEL"                     # en premier : user.lua le lit au rechargement
+hyprctl reload > /dev/null                  # applique themes/<nom>/hypr.lua (contours, arrondis…)
+
 skwd-helm import "$THEMES/$nom" --replace   # apparence et palette du thème
 skwd-helm random --tag "$nom"               # un fond étiqueté avec le nom du thème
 
 # Curseur du thème (facultatif) : fichier "curseur" contenant "NOM TAILLE"
+# Après le reload, qui remet le curseur de la config
 if [[ -f "$THEMES/$nom/curseur" ]]; then
   read -r curseur taille < "$THEMES/$nom/curseur"
   hyprctl setcursor "$curseur" "$taille" > /dev/null
@@ -37,8 +41,6 @@ if [[ -f "$THEMES/$nom/curseur" ]]; then
   gsettings set org.gnome.desktop.interface cursor-theme "$curseur" 2>/dev/null || true
   gsettings set org.gnome.desktop.interface cursor-size "$taille" 2>/dev/null || true
 fi
-
-echo "$nom" > "$ACTUEL"                     # retenir le thème en cours
 
 notify-send "Thème" "« $nom » appliqué" 2>/dev/null || true
 echo "Thème « $nom » appliqué."
