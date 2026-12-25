@@ -48,7 +48,14 @@ Dans `~/.local/share/icons/` :
 - `miku-cursor-linux` (thème miku) : par supermariofps, d'après un pack de petit devil, sur store.kde.org (usage personnel)
 Le curseur `YoRHa` (thème nier) est inclus et reconstructible avec `cursors-src/yorha/build.sh`.
 
+## Thème Persona
 
+Shell : Persona-Quickshell (Yujonpradhananga, MIT), cloné hors des dotfiles :
+
+    git clone https://github.com/Yujonpradhananga/Persona-Quickshell ~/shells/Persona-Quickshell
+
+Service : `persona-shell.service` (paquet `systemd`). Il est en conflit avec
+`quickshell.service` et `quickshell-ctrl.service` : démarrer l'un arrête l'autre.
 
 
 

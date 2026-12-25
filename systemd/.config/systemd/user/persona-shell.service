@@ -1,0 +1,10 @@
+[Unit]
+Description=Persona-Quickshell (shell du thème Persona)
+PartOf=hyprland-session.target
+After=hyprland-session.target
+Conflicts=quickshell.service quickshell-ctrl.service
+
+[Service]
+ExecStart=/usr/bin/qs -p %h/shells/Persona-Quickshell/shell.qml
+Restart=on-failure
+RestartSec=3
