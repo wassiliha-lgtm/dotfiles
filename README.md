@@ -79,10 +79,11 @@ Changer de thème à chaud :
 
 Un thème = un dossier dans `themes/<nom>/` :
 
-- `manifest.json`, `config.overlay.json`, `palette.json` : le look skwd-wall (importé avec `skwd-helm import`)
+- `manifest.json`, `config.overlay.json`, `palette.json` : le look skwd-wall (importé avec `skwd-helm import`), facultatif
 - `hypr.lua` : la forme des fenêtres (marges, bordures, arrondis)
 - `curseur` : le nom du curseur et sa taille, par exemple `YoRHa 32`
 - `starship.toml` : l'invite du terminal
+- `shell` (facultatif) : `persona` pour lancer Persona-Quickshell à la place de Unit-4 (skwd-wall est alors coupé, Persona gère son propre fond). Sans ce fichier : Unit-4.
 
 Les fonds d'écran sont choisis au hasard parmi ceux qui portent le tag du thème dans skwd-wall.
 

@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # theme <nom|suivant> : change de thème à chaud
-# (forme Hyprland, look skwd-wall, fond d'écran, curseur, logo fastfetch, invite Starship)
+# (shell, forme Hyprland, look skwd-wall, fond d'écran, curseur, logo fastfetch, invite Starship)
 set -euo pipefail
 
 THEMES="$HOME/dotfiles/themes"
 ACTUEL="$HOME/.cache/theme-actuel"
 nom="${1:-}"
 
-# "suivant" : passer au thème d'après (ordre alphabétique, en boucle)
 if [[ "$nom" == "suivant" ]]; then
   mapfile -t liste < <(ls "$THEMES")
   courant="$(cat "$ACTUEL" 2>/dev/null || echo "")"
@@ -19,7 +18,6 @@ if [[ "$nom" == "suivant" ]]; then
   done
 fi
 
-# Sans nom, ou avec un nom inconnu : afficher l'aide et la liste des thèmes
 if [[ -z "$nom" || ! -d "$THEMES/$nom" ]]; then
   echo "Usage : theme <nom|suivant>"
   echo "Thèmes disponibles :"
@@ -27,29 +25,45 @@ if [[ -z "$nom" || ! -d "$THEMES/$nom" ]]; then
   exit 1
 fi
 
-echo "$nom" > "$ACTUEL"                     # en premier : user.lua le lit au rechargement
-hyprctl reload > /dev/null                  # applique themes/<nom>/hypr.lua (contours, arrondis…)
+echo "$nom" > "$ACTUEL"
+hyprctl reload > /dev/null
 
-skwd-helm import "$THEMES/$nom" --replace   # apparence et palette du thème
-skwd-helm random --tag "$nom"               # un fond étiqueté avec le nom du thème
+# Shell : Unit-4 par défaut, ou celui indiqué dans le fichier "shell" du thème
+shell="unit4"
+if [[ -f "$THEMES/$nom/shell" ]]; then
+  read -r shell < "$THEMES/$nom/shell"
+fi
 
-# Curseur du thème (facultatif) : fichier "curseur" contenant "NOM TAILLE"
-# Après le reload, qui remet le curseur de la config
+if [[ "$shell" == "persona" ]]; then
+  # Persona dessine son propre fond : on coupe skwd-wall
+  systemctl --user stop skwd-walld.service
+  systemctl --user start persona-shell.service
+else
+  if ! systemctl --user is-active --quiet skwd-walld.service; then
+    systemctl --user start skwd-walld.service
+    sleep 2
+  fi
+  systemctl --user start quickshell.service quickshell-ctrl.service
+fi
+
+# Look et fond skwd-wall, seulement si le thème en a un
+if [[ -f "$THEMES/$nom/manifest.json" ]]; then
+  skwd-helm import "$THEMES/$nom" --replace
+  skwd-helm random --tag "$nom"
+fi
+
 if [[ -f "$THEMES/$nom/curseur" ]]; then
   read -r curseur taille < "$THEMES/$nom/curseur"
   hyprctl setcursor "$curseur" "$taille" > /dev/null
-  # Pour les applis GTK, qui lisent leur propre réglage
   gsettings set org.gnome.desktop.interface cursor-theme "$curseur" 2>/dev/null || true
   gsettings set org.gnome.desktop.interface cursor-size "$taille" 2>/dev/null || true
 fi
 
-# Logo fastfetch du thème (facultatif, hors Git) : ~/assets-perso/fastfetch/<nom>.png
 LOGO="$HOME/assets-perso/fastfetch/$nom.png"
 if [[ -f "$LOGO" ]]; then
   ln -sf "$LOGO" "$HOME/.cache/fastfetch-logo.png"
 fi
 
-# Invite Starship du thème (facultatif) : themes/<nom>/starship.toml
 if [[ -f "$THEMES/$nom/starship.toml" ]]; then
   ln -sf "$THEMES/$nom/starship.toml" "$HOME/.cache/starship.toml"
 fi
