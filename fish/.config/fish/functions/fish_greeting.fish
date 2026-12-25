@@ -1,4 +1,8 @@
-# Message d'accueil : fastfetch, avec le logo du thème en cours
 function fish_greeting
-    command -v fastfetch &> /dev/null; and fastfetch
+    command -v fastfetch &> /dev/null; or return
+    if test -e ~/.cache/fastfetch.jsonc
+        fastfetch -c ~/.cache/fastfetch.jsonc
+    else
+        fastfetch
+    end
 end

@@ -26,6 +26,30 @@ if [[ -z "$nom" || ! -d "$THEMES/$nom" ]]; then
 fi
 
 echo "$nom" > "$ACTUEL"
+
+# Réglages rapides d'abord : un terminal ouvert pendant la suite aura déjà le bon logo et la bonne invite
+
+# Logo fastfetch : l'image du thème, et son style (image, braille ou ascii)
+LOGO="$HOME/assets-perso/fastfetch/$nom.png"
+if [[ -f "$LOGO" ]]; then
+  ln -sf "$LOGO" "$HOME/.cache/fastfetch-logo.png"
+fi
+
+style="image"
+if [[ -f "$THEMES/$nom/logo" ]]; then
+  read -r style < "$THEMES/$nom/logo"
+fi
+case "$style" in
+  braille|ascii) ln -sf "$HOME/.config/fastfetch/$style.jsonc" "$HOME/.cache/fastfetch.jsonc" ;;
+  *)             ln -sf "$HOME/.config/fastfetch/config.jsonc" "$HOME/.cache/fastfetch.jsonc" ;;
+esac
+# fastfetch garde les logos déjà convertis : on vide son cache pour qu'il redessine
+rm -rf "$HOME/.cache/fastfetch"
+
+if [[ -f "$THEMES/$nom/starship.toml" ]]; then
+  ln -sf "$THEMES/$nom/starship.toml" "$HOME/.cache/starship.toml"
+fi
+
 hyprctl reload > /dev/null
 
 # Shell : Unit-4 par défaut, ou celui indiqué dans le fichier "shell" du thème
@@ -57,15 +81,6 @@ if [[ -f "$THEMES/$nom/curseur" ]]; then
   hyprctl setcursor "$curseur" "$taille" > /dev/null
   gsettings set org.gnome.desktop.interface cursor-theme "$curseur" 2>/dev/null || true
   gsettings set org.gnome.desktop.interface cursor-size "$taille" 2>/dev/null || true
-fi
-
-LOGO="$HOME/assets-perso/fastfetch/$nom.png"
-if [[ -f "$LOGO" ]]; then
-  ln -sf "$LOGO" "$HOME/.cache/fastfetch-logo.png"
-fi
-
-if [[ -f "$THEMES/$nom/starship.toml" ]]; then
-  ln -sf "$THEMES/$nom/starship.toml" "$HOME/.cache/starship.toml"
 fi
 
 notify-send "Thème" "« $nom » appliqué" 2>/dev/null || true

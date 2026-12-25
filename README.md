@@ -83,6 +83,7 @@ Un thème = un dossier dans `themes/<nom>/` :
 - `hypr.lua` : la forme des fenêtres (marges, bordures, arrondis)
 - `curseur` : le nom du curseur et sa taille, par exemple `YoRHa 32`
 - `starship.toml` : l'invite du terminal
+- `logo` (facultatif) : `braille` ou `ascii` pour dessiner le logo fastfetch en caractères avec chafa. Sans ce fichier : la vraie image.
 - `shell` (facultatif) : `persona` pour lancer Persona-Quickshell à la place de Unit-4 (skwd-wall est alors coupé, Persona gère son propre fond). Sans ce fichier : Unit-4.
 
 Les fonds d'écran sont choisis au hasard parmi ceux qui portent le tag du thème dans skwd-wall.
@@ -110,6 +111,7 @@ Pour en ajouter une nouvelle après un commit sur la branche `daelinf` :
 ## Logos fastfetch (non inclus : images d'autres artistes)
 
 Une image par thème dans `~/assets-perso/fastfetch/<nom>.png` (par exemple `miku.png`, `nier.png`).
+Les styles `braille` et `ascii` demandent le paquet `chafa`. Leurs configurations sont `braille.jsonc` et `ascii.jsonc` dans le paquet `fastfetch`. Le script `theme` choisit la bonne et vide le cache de fastfetch.
 
 ## Curseurs à installer à la main (non inclus : œuvres d'autres artistes)
 
