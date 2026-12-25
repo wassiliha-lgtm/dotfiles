@@ -4,7 +4,15 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
 
 ## Contenu
 
-- `hypr/` : `user.lua` (clavier AZERTY, espaces de travail en AZERTY, menu sur SUPER + Espace)
+- `hypr/` : `user.lua` (clavier AZERTY, espaces de travail en AZERTY, menu sur SUPER + Espace, Spotify flottant, raccourcis, chargement du thème en cours)
+- `fontconfig/` : remplace les polices Ndot (propriétaires) par DotGothic16
+- `systemd/` : neutralisation de `awww-daemon`, `theme-restore.service`, `persona-shell.service`
+- `bin/` : le script `theme`
+- `icons/` : le curseur YoRHa (thème nier)
+- `fish/` et `fastfetch/` : message d'accueil fastfetch, invite Starship par thème
+- `themes/` : un dossier par thème (look skwd-wall, `hypr.lua`, `curseur`, `starship.toml`)
+- `cursors-src/` : de quoi reconstruire le curseur YoRHa
+- `hypr-overrides/` : fichiers à copier par-dessus ceux de Unit-4 (non gérés par stow)
 
 ## Installation sur une nouvelle machine
 
@@ -19,34 +27,64 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
         git clone https://github.com/wassiliha-lgtm/dotfiles ~/dotfiles
         cd ~/dotfiles
         stow hypr
-	stow fontconfig
+        stow fontconfig
         stow --no-folding systemd
-	stow --no-folding bin
+        stow --no-folding bin
         stow --no-folding icons
         stow --no-folding fish fastfetch
 
+    Si stow refuse parce qu'un fichier existe déjà, le déplacer (par exemple en `.bak`) puis relancer la commande.
 
+4. Ajouter `~/.local/bin` au PATH de fish (pour le script `theme`) :
 
-	fish -c 'fish_add_path ~/.local/bin'
+        fish -c 'fish_add_path ~/.local/bin'
+
+5. Activer la restauration du thème au démarrage :
+
+        systemctl --user daemon-reload
+        systemctl --user enable theme-restore.service
+
+6. Faire les corrections de la section suivante.
+
 ## À refaire après chaque (ré)installation d'Unit-4
 
 Désactiver le menu sur la touche SUPER seule (il s'ouvrait à chaque raccourci) :
 
     sed -i 's/^hl.bind(mainMod .. " + Super_L"/-- &/' ~/.config/hypr/hyprland.lua
 
+Ouvrir Spotify en fenêtre flottante plutôt qu'en plein écran (la règle flottante est dans user.lua) :
 
     sed -i '/class = "Spotify"/,/})/s/^  fullscreen = true,/  -- fullscreen = true,/' ~/.config/hypr/hyprland.lua
 
+Libérer SUPER + P pour skwd-wall (Unit-4 y lance son propre sélecteur de fonds) :
 
-## Curseurs à installer à la main (non inclus : œuvres d'autres artistes)
-## Logos fastfetch (non inclus : images d'autres artistes)
+    sed -i 's/^hl.bind(mainMod .. " + P"/-- &/' ~/.config/hypr/hyprland.lua
 
-Une image par thème dans `~/assets-perso/fastfetch/<nom>.png` (par exemple `miku.png`, `nier.png`).
-Dans `~/.local/share/icons/` :
-- `saber-honkai-cursors` (futur thème Fate)
-- `Femme_Soule` (futur thème Femme Soule) : par @Erminest, téléchargement officiel sur https://vgen.co/ErminestFemme_Soule/ (usage personnel uniquement, ne pas redistribuer)
-- `miku-cursor-linux` (thème miku) : par supermariofps, d'après un pack de petit devil, sur store.kde.org (usage personnel)
-Le curseur `YoRHa` (thème nier) est inclus et reconstructible avec `cursors-src/yorha/build.sh`.
+Remplacer le verrou de Unit-4 par hyprlock (son hypridle.conf pointe vers /home/mocicu et n'est pas un vrai verrou) :
+
+    cp ~/dotfiles/hypr-overrides/hypridle.conf ~/.config/hypr/hypridle.conf
+    systemctl --user restart hypridle.service
+
+L'installateur de Unit-4 crée `~/Pictures/wallpapers` en minuscules, alors que son sélecteur lit `~/Pictures/Wallpapers` : mettre les fonds dans le dossier avec un W majuscule.
+
+## Thèmes
+
+Changer de thème à chaud :
+
+    theme nier
+    theme miku
+    theme suivant
+
+`SUPER + SHIFT + T` passe au thème suivant. Le thème en cours est noté dans `~/.cache/theme-actuel`.
+
+Un thème = un dossier dans `themes/<nom>/` :
+
+- `manifest.json`, `config.overlay.json`, `palette.json` : le look skwd-wall (importé avec `skwd-helm import`)
+- `hypr.lua` : la forme des fenêtres (marges, bordures, arrondis)
+- `curseur` : le nom du curseur et sa taille, par exemple `YoRHa 32`
+- `starship.toml` : l'invite du terminal
+
+Les fonds d'écran sont choisis au hasard parmi ceux qui portent le tag du thème dans skwd-wall.
 
 ## Thème Persona
 
@@ -56,6 +94,23 @@ Shell : Persona-Quickshell (Yujonpradhananga, MIT), cloné hors des dotfiles :
 
 Service : `persona-shell.service` (paquet `systemd`). Il est en conflit avec
 `quickshell.service` et `quickshell-ctrl.service` : démarrer l'un arrête l'autre.
+
+Mes corrections (retrait de cava, polices manquantes, police de `Options.qml`) sont pour l'instant sur une branche locale `daelinf`. Elles seront ajoutées ici sous forme de patchs.
+
+## Logos fastfetch (non inclus : images d'autres artistes)
+
+Une image par thème dans `~/assets-perso/fastfetch/<nom>.png` (par exemple `miku.png`, `nier.png`).
+
+## Curseurs à installer à la main (non inclus : œuvres d'autres artistes)
+
+Dans `~/.local/share/icons/` :
+
+- `miku-cursor-linux` (thème miku) : par supermariofps, d'après un pack de petit devil, sur store.kde.org (usage personnel)
+- `saber-honkai-cursors` (futur thème Fate)
+- `Femme_Soule` (futur thème Femme Soule) : par @Erminest, téléchargement officiel sur https://vgen.co/ErminestFemme_Soule/ (usage personnel uniquement, ne pas redistribuer)
+
+Le curseur `YoRHa` (thème nier) est inclus et reconstructible avec `cursors-src/yorha/build.sh`.
+
 
 
 
