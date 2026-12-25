@@ -65,6 +65,10 @@ hl.gesture({
     action    = "workspace",
 })
 hl.config({ input = { kb_layout = "fr" } })
+
+-- Si l'écran de verrouillage plante, un nouveau hyprlock peut reprendre la main
+hl.config({ misc = { allow_session_lock_restore = true } })
+
 -- Espaces de travail en AZERTY (rangée du haut : & é " ' ( - è _ ç à)
 local azerty = { "ampersand", "eacute", "quotedbl", "apostrophe", "parenleft",
                  "minus", "egrave", "underscore", "ccedilla", "agrave" }
