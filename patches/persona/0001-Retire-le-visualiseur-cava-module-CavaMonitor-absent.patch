@@ -1,0 +1,125 @@
+From 1be146e17b3327b618178395c0d4b7ac58d85f5b Mon Sep 17 00:00:00 2001
+From: Daelinf <266605704+wassiliha-lgtm@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 02:36:44 +0100
+Subject: [PATCH 1/3] Retire le visualiseur cava (module CavaMonitor absent)
+
+---
+ Widgets/CavaVisualizer.qml  | 84 -------------------------------------
+ Widgets/WallpaperEngine.qml | 10 -----
+ 2 files changed, 94 deletions(-)
+ delete mode 100644 Widgets/CavaVisualizer.qml
+
+diff --git a/Widgets/CavaVisualizer.qml b/Widgets/CavaVisualizer.qml
+deleted file mode 100644
+index 45902be..0000000
+--- a/Widgets/CavaVisualizer.qml
++++ /dev/null
+@@ -1,84 +0,0 @@
+-import QtQuick
+-import CavaMonitor 1.0
+-
+-Item {
+-    id: root
+-    clip: false
+-    CavaMonitor {
+-        id: cava
+-        bars: 50
+-        active: true
+-    }
+-    Text {
+-        anchors.top: parent.top
+-        color: "white"
+-        font.pixelSize: 12
+-        text: cava.values.length > 0 ? cava.values[0].toFixed(3) : "no data"
+-    }
+-    Canvas {
+-        id: canvas
+-        clip: false
+-        anchors.fill: parent
+-        Connections {
+-            target: cava
+-            function onValuesChanged() {
+-                canvas.requestPaint();
+-            }
+-        }
+-        onPaint: {
+-            var ctx = getContext("2d");
+-            ctx.clearRect(0, 0, width, height);
+-            drawMountainWave(ctx, cava.values, true);
+-            drawMountainWave(ctx, cava.values, false);
+-        }
+-        function drawMountainWave(ctx, data, isShadow) {
+-            if (!data || data.length < 2)
+-                return;
+-            var hPad = width * 0.03;
+-            var drawW = width - 2 * hPad;
+-            var barWidth = drawW / (data.length - 1);
+-            function xOf(i) {
+-                return hPad + i * barWidth;
+-            }
+-
+-            var baseline = height;
+-
+-            function barTopY(i) {
+-                return baseline - data[i] * baseline * 0.9;
+-            }
+-
+-            var gradient = ctx.createLinearGradient(0, 0, width, 0);
+-            gradient.addColorStop(0.0, Qt.rgba(1, 1, 1, 0.12));
+-            gradient.addColorStop(0.3, Qt.rgba(1, 1, 1, 0.25));
+-            gradient.addColorStop(0.5, Qt.rgba(1, 1, 1, 0.30));
+-            gradient.addColorStop(0.7, Qt.rgba(1, 1, 1, 0.25));
+-            gradient.addColorStop(1.0, Qt.rgba(1, 1, 1, 0.12));
+-
+-            ctx.beginPath();
+-            if (isShadow) {
+-                ctx.globalAlpha = 0.3;
+-                ctx.save();
+-                ctx.translate(0, -10);
+-                ctx.scale(1.02, 1.05);
+-            } else {
+-                ctx.globalAlpha = 1.0;
+-            }
+-            ctx.fillStyle = gradient;
+-            ctx.moveTo(xOf(0), baseline);
+-            ctx.lineTo(xOf(0), barTopY(0));
+-            for (var i = 0; i < data.length - 1; i++) {
+-                var xC = xOf(i), yC = barTopY(i);
+-                var xN = xOf(i + 1), yN = barTopY(i + 1);
+-                ctx.quadraticCurveTo(xC, yC, (xC + xN) / 2, (yC + yN) / 2);
+-            }
+-            var last = data.length - 1;
+-            ctx.lineTo(xOf(last), barTopY(last));
+-            ctx.lineTo(xOf(last), baseline);
+-            ctx.lineTo(xOf(0), baseline);
+-            ctx.closePath();
+-            ctx.fill();
+-            if (isShadow)
+-                ctx.restore();
+-        }
+-    }
+-}
+diff --git a/Widgets/WallpaperEngine.qml b/Widgets/WallpaperEngine.qml
+index d87d7e5..47c2cb0 100644
+--- a/Widgets/WallpaperEngine.qml
++++ b/Widgets/WallpaperEngine.qml
+@@ -168,16 +168,6 @@ WlrLayershell {
+             fragmentShader: Qt.resolvedUrl("../Assets/shaders/motion/motion.frag.qsb")
+         }
+ 
+-        CavaVisualizer {
+-            id: s1_cava
+-            anchors {
+-                left: parent.left
+-                right: parent.right
+-                top: parent.top
+-                topMargin: 0
+-            }
+-            height: 555
+-        }
+ 
+         Image {
+             id: s1_fg
+-- 
+2.56.1
+

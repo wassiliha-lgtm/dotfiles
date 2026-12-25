@@ -1,0 +1,33 @@
+From c88fcdedb609d8e9694f4da6624c0a94d6b87a18 Mon Sep 17 00:00:00 2001
+From: Daelinf <266605704+wassiliha-lgtm@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 21:27:48 +0100
+Subject: [PATCH 3/3] =?UTF-8?q?D=C3=A9clare=20la=20police=20Bebas=20Neue?=
+ =?UTF-8?q?=20dans=20Options.qml?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ Layers/Options.qml | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/Layers/Options.qml b/Layers/Options.qml
+index 32e8704..b646086 100644
+--- a/Layers/Options.qml
++++ b/Layers/Options.qml
+@@ -5,7 +5,12 @@ import Quickshell.Wayland
+ import qs.Widgets as Wid
+ 
+ Scope {
++    FontLoader {
++        id: bebasNeue
++        source: Qt.resolvedUrl("../Assets/fonts/BebasNeue-Regular.ttf")
++    }    
+     id: root
++
+     property bool shouldShow: false
+     property var targetScreen: null
+     property bool contentVisible: false
+-- 
+2.56.1
+

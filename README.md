@@ -96,7 +96,16 @@ Shell : Persona-Quickshell (Yujonpradhananga, MIT), cloné hors des dotfiles :
 Service : `persona-shell.service` (paquet `systemd`). Il est en conflit avec
 `quickshell.service` et `quickshell-ctrl.service` : démarrer l'un arrête l'autre.
 
-Mes corrections (retrait de cava, polices manquantes, police de `Options.qml`) sont pour l'instant sur une branche locale `daelinf`. Elles seront ajoutées ici sous forme de patchs.
+
+Mes corrections (retrait de cava, polices Bebas Neue et Montserrat Light sous licence OFL, police de `Options.qml`) sont dans `patches/persona/`. Elles s'appliquent sur le commit `6bb02aa` du dépôt original :
+
+    cd ~/shells/Persona-Quickshell
+    git checkout -b daelinf 6bb02aa
+    git am ~/dotfiles/patches/persona/*.patch
+
+Pour en ajouter une nouvelle après un commit sur la branche `daelinf` :
+
+    git format-patch main..daelinf --binary -o ~/dotfiles/patches/persona/
 
 ## Logos fastfetch (non inclus : images d'autres artistes)
 
