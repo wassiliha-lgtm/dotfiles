@@ -7,7 +7,7 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
 - `hypr/` : `user.lua` (clavier AZERTY, espaces de travail en AZERTY, menu sur SUPER + Espace, Spotify flottant, raccourcis, chargement du thème en cours)
 - `fontconfig/` : remplace les polices Ndot (propriétaires) par DotGothic16
 - `systemd/` : neutralisation de `awww-daemon`, `theme-restore.service`, `persona-shell.service`
-- `bin/` : le script `theme`
+- `bin/` : le script `theme`, et le script `lanceur` (SUPER + Espace ouvre le menu du shell actif, Unit-4 ou Persona)
 - `icons/` : le curseur YoRHa (thème nier)
 - `fish/` et `fastfetch/` : message d'accueil fastfetch, invite Starship par thème
 - `themes/` : un dossier par thème (look skwd-wall, `hypr.lua`, `curseur`, `starship.toml`)

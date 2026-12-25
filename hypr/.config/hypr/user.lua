@@ -76,7 +76,7 @@ for i, key in ipairs(azerty) do
   hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = i }))
   hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
-hl.bind("SUPER + Space", hl.dsp.exec_cmd("qs ipc call menu toggle"))
+hl.bind("SUPER + Space", hl.dsp.exec_cmd("~/.local/bin/lanceur"))
 
 -- Spotify (SUPER + M) : lance spotify-launcher, ou affiche/cache Spotify s'il tourne déjà
 hl.bind("SUPER + M", hl.dsp.exec_cmd([[pgrep -x spotify >/dev/null && hyprctl dispatch "hl.dsp.workspace.toggle_special('spotify')" || spotify-launcher]]))

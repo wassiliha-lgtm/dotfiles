@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# lanceur : ouvre le menu d'applications du shell actif (Unit-4 ou Persona)
+if systemctl --user is-active --quiet persona-shell.service; then
+  qs -p "$HOME/shells/Persona-Quickshell/shell.qml" ipc call searchapp toggle
+else
+  qs ipc call menu toggle
+fi
