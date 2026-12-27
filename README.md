@@ -24,7 +24,7 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
 
 3. Récupérer et lier mes dotfiles :
 
-        sudo pacman -S --needed git stow
+        sudo pacman -S --needed git stow wlogout
         git clone https://github.com/wassiliha-lgtm/dotfiles ~/dotfiles
         cd ~/dotfiles
         stow hypr
@@ -61,6 +61,9 @@ Libérer SUPER + P pour skwd-wall (Unit-4 y lance son propre sélecteur de fonds
 
     sed -i 's/^hl.bind(mainMod .. " + P"/-- &/' ~/.config/hypr/hyprland.lua
 
+Libérer SUPER + L, SUPER + SHIFT + L (faux verrou de Unit-4) et SUPER + Échap (quitte Hyprland sans confirmation, et Verr Maj fait Échap) ; user.lua les remplace par hyprlock et wlogout :
+
+    sed -i 's/^hl.bind(mainMod .. " + L"/-- &/;s/^hl.bind(superShift .. " + L"/-- &/;s/^hl.bind(mainMod .. " + Escape"/-- &/' ~/.config/hypr/hyprland.lua
 Remplacer le verrou de Unit-4 par hyprlock (son hypridle.conf pointe vers /home/mocicu et n'est pas un vrai verrou) :
 
     cp ~/dotfiles/hypr-overrides/hypridle.conf ~/.config/hypr/hypridle.conf

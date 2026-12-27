@@ -69,6 +69,15 @@ hl.config({ input = { kb_layout = "fr" } })
 -- Si l'écran de verrouillage plante, un nouveau hyprlock peut reprendre la main
 hl.config({ misc = { allow_session_lock_restore = true } })
 
+-- Verrouillage avec hyprlock (le verrou de Unit-4 n'est pas un vrai verrou)
+-- SUPER + Escape = SUPER + Verr Maj, puisque Unit-4 transforme Verr Maj en Échap
+hl.bind("SUPER + L", hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind("SUPER + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
+-- Mise en veille : hypridle verrouille avant de dormir
+hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("systemctl suspend"))
+-- Menu d'extinction (verrouiller, déconnecter, veille, redémarrer, éteindre)
+hl.bind("SUPER + SHIFT + Escape", hl.dsp.exec_cmd("wlogout"))
+
 -- Espaces de travail en AZERTY (rangée du haut : & é " ' ( - è _ ç à)
 local azerty = { "ampersand", "eacute", "quotedbl", "apostrophe", "parenleft",
                  "minus", "egrave", "underscore", "ccedilla", "agrave" }
