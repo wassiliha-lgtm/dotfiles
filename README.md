@@ -121,6 +121,7 @@ Pour en ajouter une nouvelle après un commit sur la branche `daelinf` :
 
 Une image par thème dans `~/assets-perso/fastfetch/<nom>.png` (par exemple `miku.png`, `nier.png`).
 Les styles `braille` et `ascii` demandent le paquet `chafa`. Leurs configurations sont `braille.jsonc` et `ascii.jsonc` dans le paquet `fastfetch`. Le script `theme` choisit la bonne et vide le cache de fastfetch.
+Banque d'images : si `~/assets-perso/banque/` contient des images (`.png`, `.jpg`, `.jpeg`, `.webp`), chaque nouveau terminal en tire une au hasard, avec un style au hasard : image ou braille (ascii retiré du tirage pour l'instant, à rajouter dans `fish_greeting.fish`). Un sous-dossier au nom d'un thème (par exemple `banque/nier/`) remplace la banque générale pour ce thème. Banque vide : logo du thème, comme avant.
 
 ## Curseurs à installer à la main (non inclus : œuvres d'autres artistes)
 
