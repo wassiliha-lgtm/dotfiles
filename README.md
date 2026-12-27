@@ -10,6 +10,7 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
 - `bin/` : le script `theme`, et le script `lanceur` (SUPER + Espace ouvre le menu du shell actif, Unit-4 ou Persona)
 - `icons/` : le curseur YoRHa (thème nier)
 - `fish/` et `fastfetch/` : message d'accueil fastfetch, invite Starship par thème
+- `yazi/` : la liste des thèmes de couleurs de yazi (`package.toml`)
 - `themes/` : un dossier par thème (look skwd-wall, `hypr.lua`, `curseur`, `starship.toml`)
 - `cursors-src/` : de quoi reconstruire le curseur YoRHa
 - `hypr-overrides/` : fichiers à copier par-dessus ceux de Unit-4 (non gérés par stow)
@@ -84,6 +85,7 @@ Un thème = un dossier dans `themes/<nom>/` :
 - `curseur` : le nom du curseur et sa taille, par exemple `YoRHa 32`
 - `starship.toml` : l'invite du terminal
 - `logo` (facultatif) : `braille` ou `ascii` pour dessiner le logo fastfetch en caractères avec chafa. Sans ce fichier : la vraie image.
+- `yazi.toml` (facultatif) : le thème de couleurs de yazi (flavor), relié à `~/.config/yazi/theme.toml`
 - `shell` (facultatif) : `persona` pour lancer Persona-Quickshell à la place de Unit-4 (skwd-wall est alors coupé, Persona gère son propre fond). Sans ce fichier : Unit-4.
 
 Les fonds d'écran sont choisis au hasard parmi ceux qui portent le tag du thème dans skwd-wall.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # theme <nom|suivant> : change de thème à chaud
-# (shell, forme Hyprland, look skwd-wall, fond d'écran, curseur, logo fastfetch, invite Starship)
+# (shell, forme Hyprland, look skwd-wall, fond d'écran, curseur, logo fastfetch, invite Starship, couleurs yazi)
 set -euo pipefail
 
 THEMES="$HOME/dotfiles/themes"
@@ -48,6 +48,12 @@ rm -rf "$HOME/.cache/fastfetch"
 
 if [[ -f "$THEMES/$nom/starship.toml" ]]; then
   ln -sf "$THEMES/$nom/starship.toml" "$HOME/.cache/starship.toml"
+fi
+
+# Yazi : le thème de couleurs (flavor) choisi par le thème
+if [[ -f "$THEMES/$nom/yazi.toml" ]]; then
+  mkdir -p "$HOME/.config/yazi"
+  ln -sf "$THEMES/$nom/yazi.toml" "$HOME/.config/yazi/theme.toml"
 fi
 
 hyprctl reload > /dev/null
