@@ -66,6 +66,10 @@ Remplacer le verrou de Unit-4 par hyprlock (son hypridle.conf pointe vers /home/
     cp ~/dotfiles/hypr-overrides/hypridle.conf ~/.config/hypr/hypridle.conf
     systemctl --user restart hypridle.service
 
+Version de hyprlock.conf sans les options retirées dans hyprlock 0.9 (elles provoquaient des erreurs à chaque verrouillage) :
+
+    cp ~/dotfiles/hypr-overrides/hyprlock.conf ~/.config/hypr/hyprlock.conf
+
 L'installateur de Unit-4 crée `~/Pictures/wallpapers` en minuscules, alors que son sélecteur lit `~/Pictures/Wallpapers` : mettre les fonds dans le dossier avec un W majuscule.
 
 ## Thèmes
