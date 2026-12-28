@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # theme <nom|suivant> : change de thème à chaud
-# (shell, forme Hyprland, look skwd-wall, fond d'écran, curseur, logo fastfetch, invite Starship, couleurs yazi)
+# (shell, forme Hyprland, look skwd-wall, fond d'écran, curseur, logo fastfetch, invite Starship, couleurs yazi et kitty)
 set -euo pipefail
 
 THEMES="$HOME/dotfiles/themes"
@@ -54,6 +54,12 @@ fi
 if [[ -f "$THEMES/$nom/yazi.toml" ]]; then
   mkdir -p "$HOME/.config/yazi"
   ln -sf "$THEMES/$nom/yazi.toml" "$HOME/.config/yazi/theme.toml"
+fi
+
+# Kitty : les couleurs du thème, puis rechargement des kitty ouverts
+if [[ -f "$THEMES/$nom/kitty.conf" ]]; then
+  ln -sf "$THEMES/$nom/kitty.conf" "$HOME/.cache/kitty-theme.conf"
+  pkill -USR1 -x kitty || true
 fi
 
 hyprctl reload > /dev/null

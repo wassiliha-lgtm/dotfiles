@@ -1,4 +1,4 @@
-# dotfiles
+ dotfiles
 
 Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](https://github.com/Moci-cu/unit-4).
 
@@ -73,6 +73,10 @@ Version de hyprlock.conf sans les options retirées dans hyprlock 0.9 (elles pro
 
     cp ~/dotfiles/hypr-overrides/hyprlock.conf ~/.config/hypr/hyprlock.conf
 
+Faire suivre à kitty les couleurs du thème en cours (à lancer une seule fois) :
+
+    echo 'include ~/.cache/kitty-theme.conf' >> ~/.config/kitty/kitty.conf
+
 L'installateur de Unit-4 crée `~/Pictures/wallpapers` en minuscules, alors que son sélecteur lit `~/Pictures/Wallpapers` : mettre les fonds dans le dossier avec un W majuscule.
 
 ## Thèmes
@@ -93,6 +97,7 @@ Un thème = un dossier dans `themes/<nom>/` :
 - `starship.toml` : l'invite du terminal
 - `logo` (facultatif) : `braille` ou `ascii` pour dessiner le logo fastfetch en caractères avec chafa. Sans ce fichier : la vraie image.
 - `yazi.toml` (facultatif) : le thème de couleurs de yazi (flavor), relié à `~/.config/yazi/theme.toml`
+- `kitty.conf` (facultatif) : les couleurs de kitty, relié à `~/.cache/kitty-theme.conf` ; les kitty ouverts sont rechargés
 - `shell` (facultatif) : `persona` pour lancer Persona-Quickshell à la place de Unit-4 (skwd-wall est alors coupé, Persona gère son propre fond). Sans ce fichier : Unit-4.
 
 Les fonds d'écran sont choisis au hasard parmi ceux qui portent le tag du thème dans skwd-wall.
