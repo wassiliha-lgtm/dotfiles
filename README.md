@@ -100,6 +100,7 @@ Un thème = un dossier dans `themes/<nom>/` :
 - `yazi.toml` (facultatif) : le thème de couleurs de yazi (flavor), relié à `~/.config/yazi/theme.toml`
 - `kitty.conf` (facultatif) : les couleurs de kitty, relié à `~/.cache/kitty-theme.conf` ; les kitty ouverts sont rechargés
 - `wlogout.css` (facultatif) : le style du menu d'extinction, relié à `~/.config/wlogout/style.css` ; les boutons sont dans le paquet `wlogout` (sans hibernation)
+- `hyprlock.conf` (facultatif) : l'écran de verrouillage, relié à `~/.cache/hyprlock.conf`, que hypridle passe à hyprlock ; sans ce fichier, la version de Unit-4
 - `shell` (facultatif) : `persona` pour lancer Persona-Quickshell à la place de Unit-4 (skwd-wall est alors coupé, Persona gère son propre fond). Sans ce fichier : Unit-4.
 
 Les fonds d'écran sont choisis au hasard parmi ceux qui portent le tag du thème dans skwd-wall.
@@ -128,6 +129,13 @@ Pour en ajouter une nouvelle après un commit sur la branche `daelinf` :
 
 Une image par thème dans `~/assets-perso/fastfetch/<nom>.png` (par exemple `miku.png`, `nier.png`).
 Les styles `braille` et `ascii` demandent le paquet `chafa`. Leurs configurations sont `braille.jsonc` et `ascii.jsonc` dans le paquet `fastfetch`. Le script `theme` choisit la bonne et vide le cache de fastfetch.
+
+Polices du thème Persona (Bebas Neue, Montserrat), pour hyprlock et wlogout :
+
+    mkdir -p ~/.local/share/fonts
+    cp ~/shells/Persona-Quickshell/Assets/fonts/*.ttf ~/.local/share/fonts/
+    fc-cache -f
+
 Banque d'images : si `~/assets-perso/banque/` contient des images (`.png`, `.jpg`, `.jpeg`, `.webp`), chaque nouveau terminal en tire une au hasard, avec un style au hasard : image ou braille (ascii retiré du tirage pour l'instant, à rajouter dans `fish_greeting.fish`). Un sous-dossier au nom d'un thème (par exemple `banque/nier/`) remplace la banque générale pour ce thème. Banque vide : logo du thème, comme avant.
 
 ## Curseurs à installer à la main (non inclus : œuvres d'autres artistes)
