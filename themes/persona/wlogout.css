@@ -1,0 +1,25 @@
+* { background-image: none; box-shadow: none; }
+window { background-color: rgba(10, 16, 36, 0.88); }
+button {
+    color: #e8f1ff;
+    background-color: #141c38;
+    border: 2px solid #00b4ff;
+    border-radius: 0;
+    margin: 12px;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22%;
+}
+button:focus, button:active, button:hover {
+    background-color: #00b4ff;
+    color: #0a1024;
+    border-color: #ff3c5a;
+    outline-style: none;
+}
+#lock     { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
+#logout   { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
+#suspend  { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
+#reboot   { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }
+#shutdown { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }

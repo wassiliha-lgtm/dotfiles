@@ -76,7 +76,7 @@ hl.bind("SUPER + Escape", hl.dsp.exec_cmd("loginctl lock-session"))
 -- Mise en veille : hypridle verrouille avant de dormir
 hl.bind("SUPER + SHIFT + L", hl.dsp.exec_cmd("systemctl suspend"))
 -- Menu d'extinction (verrouiller, déconnecter, veille, redémarrer, éteindre)
-hl.bind("SUPER + SHIFT + Escape", hl.dsp.exec_cmd("wlogout"))
+hl.bind("SUPER + SHIFT + Escape", hl.dsp.exec_cmd("wlogout -b 5"))
 
 -- Espaces de travail en AZERTY (rangée du haut : & é " ' ( - è _ ç à)
 local azerty = { "ampersand", "eacute", "quotedbl", "apostrophe", "parenleft",

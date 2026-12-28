@@ -1,0 +1,23 @@
+* { background-image: none; box-shadow: none; }
+window { background-color: rgba(11, 9, 6, 0.88); }
+button {
+    color: #c8b89a;
+    background-color: #0b0906;
+    border: 1px solid #463f2e;
+    border-radius: 0;
+    margin: 12px;
+    font-family: "Share Tech Mono", monospace;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22%;
+}
+button:focus, button:active, button:hover {
+    background-color: #463f2e;
+    color: #d6cfb5;
+    outline-style: none;
+}
+#lock     { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
+#logout   { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
+#suspend  { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
+#reboot   { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }
+#shutdown { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
