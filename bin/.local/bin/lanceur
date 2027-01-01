@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# lanceur : ouvre le menu d'applications du shell actif (Unit-4 ou Persona)
+# lanceur : ouvre le menu d'applications du shell actif (Unit-4, Persona ou SekaiPop)
 if systemctl --user is-active --quiet persona-shell.service; then
   qs -p "$HOME/shells/Persona-Quickshell/shell.qml" ipc call searchapp toggle
+elif systemctl --user is-active --quiet sekaipop-shell.service; then
+  qs -p "$HOME/.config/quickshell/sekaipop/shell.qml" ipc call applauncher toggle
 else
   qs ipc call menu toggle
 fi

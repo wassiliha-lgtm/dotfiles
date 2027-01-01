@@ -101,9 +101,20 @@ Un thème = un dossier dans `themes/<nom>/` :
 - `kitty.conf` (facultatif) : les couleurs de kitty, relié à `~/.cache/kitty-theme.conf` ; les kitty ouverts sont rechargés
 - `wlogout.css` (facultatif) : le style du menu d'extinction, relié à `~/.config/wlogout/style.css` ; les boutons sont dans le paquet `wlogout` (sans hibernation)
 - `hyprlock.conf` (facultatif) : l'écran de verrouillage, relié à `~/.cache/hyprlock.conf`, que hypridle passe à hyprlock ; sans ce fichier, la version de Unit-4
-- `shell` (facultatif) : `persona` pour lancer Persona-Quickshell à la place de Unit-4 (skwd-wall est alors coupé, Persona gère son propre fond). Sans ce fichier : Unit-4.
+- `shell` (facultatif) : le shell du thème, `unit4` par défaut, sinon `persona` ou `sekaipop` (lancé par `<nom>-shell.service`, skwd-wall coupé)
+- `sekaipop` (facultatif, thèmes SekaiPop) : le thème de couleurs de SekaiPop (`vs`, `leoneed`, `mmj`, `vbs`, `wxs`, `nightcord`, `mono`, `matugen`) ; les fonds viennent de `~/Pictures/Wallpapers/<thème>/`
+Sous Unit-4, les fonds d'écran sont choisis au hasard parmi ceux qui portent le tag du thème dans skwd-wall. Sous Persona et SekaiPop, skwd-wall est coupé : le shell dessine son propre fond (pour SekaiPop, tiré au hasard dans `~/Pictures/Wallpapers/<thème>/`).
 
-Les fonds d'écran sont choisis au hasard parmi ceux qui portent le tag du thème dans skwd-wall.
+
+## Thèmes SekaiPop (Vocaloid)
+
+Shell : SekaiPop (Blapples, GPL-3.0). Installé sans toucher à Hyprland ni à kitty :
+
+    git clone https://github.com/Blapples/SekaiPop ~/shells/SekaiPop
+    cd ~/shells/SekaiPop
+    ./install.sh --hypr skip --kitty keep
+
+Il est copié dans `~/.config/quickshell/sekaipop` et lancé par `sekaipop-shell.service` (avec `qs -p`, car le `shell.qml` de Unit-4 à la racine de `~/.config/quickshell` masque les configurations nommées).
 
 ## Thème Persona
 

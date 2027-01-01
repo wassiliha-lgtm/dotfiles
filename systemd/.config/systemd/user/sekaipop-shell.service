@@ -1,0 +1,10 @@
+[Unit]
+Description=SekaiPop (shell des thèmes Vocaloid)
+PartOf=hyprland-session.target
+After=hyprland-session.target
+Conflicts=quickshell.service quickshell-ctrl.service persona-shell.service
+
+[Service]
+ExecStart=/usr/bin/qs -p %h/.config/quickshell/sekaipop/shell.qml
+Restart=on-failure
+RestartSec=3

@@ -5,6 +5,7 @@ set -euo pipefail
 
 THEMES="$HOME/dotfiles/themes"
 ACTUEL="$HOME/.cache/theme-actuel"
+SEKAIPOP="$HOME/.config/quickshell/sekaipop/shell.qml"
 nom="${1:-}"
 
 if [[ "$nom" == "suivant" ]]; then
@@ -83,22 +84,38 @@ if [[ -f "$THEMES/$nom/shell" ]]; then
   read -r shell < "$THEMES/$nom/shell"
 fi
 
-if [[ "$shell" == "persona" ]]; then
-  # Persona dessine son propre fond : on coupe skwd-wall
-  systemctl --user stop skwd-walld.service
-  systemctl --user start persona-shell.service
-else
+if [[ "$shell" == "unit4" ]]; then
   if ! systemctl --user is-active --quiet skwd-walld.service; then
     systemctl --user start skwd-walld.service
     sleep 2
   fi
   systemctl --user start quickshell.service quickshell-ctrl.service
+  # Look et fond skwd-wall, seulement si le thème en a un
+  if [[ -f "$THEMES/$nom/manifest.json" ]]; then
+    skwd-helm import "$THEMES/$nom" --replace
+    skwd-helm random --tag "$nom"
+  fi
+else
+  # Les autres shells dessinent leur propre fond : on coupe skwd-wall
+  systemctl --user stop skwd-walld.service
+  systemctl --user start "$shell-shell.service"
 fi
 
-# Look et fond skwd-wall, seulement si le thème en a un
-if [[ -f "$THEMES/$nom/manifest.json" ]]; then
-  skwd-helm import "$THEMES/$nom" --replace
-  skwd-helm random --tag "$nom"
+# SekaiPop : dossier de fonds et thème de couleurs du thème
+if [[ "$shell" == "sekaipop" ]]; then
+  # on attend qu'il réponde (15 secondes au plus)
+  for i in $(seq 1 15); do
+    qs -p "$SEKAIPOP" ipc call theme get > /dev/null 2>&1 && break
+    sleep 1
+  done
+  if [[ -d "$HOME/Pictures/Wallpapers/$nom" ]]; then
+    qs -p "$SEKAIPOP" ipc call wallpaper setfolder "$HOME/Pictures/Wallpapers/$nom" || true
+    qs -p "$SEKAIPOP" ipc call wallpaper random || true
+  fi
+  if [[ -f "$THEMES/$nom/sekaipop" ]]; then
+    read -r couleurs < "$THEMES/$nom/sekaipop"
+    qs -p "$SEKAIPOP" ipc call theme set "$couleurs" || true
+  fi
 fi
 
 if [[ -f "$THEMES/$nom/curseur" ]]; then
