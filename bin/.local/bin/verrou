@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# verrou : verrouille l'écran avec le verrou du shell actif
+# SekaiPop a son propre vrai verrou (WlSessionLock) ; les autres thèmes utilisent hyprlock
+if systemctl --user is-active --quiet sekaipop-shell.service; then
+  if qs -p "$HOME/.config/quickshell/sekaipop/shell.qml" ipc call lock lock; then
+    exit 0
+  fi
+fi
+# Sinon, ou si SekaiPop ne répond pas : hyprlock, avec la configuration du thème
+pidof hyprlock || hyprlock -c "$HOME/.cache/hyprlock.conf"

@@ -116,6 +116,8 @@ Shell : SekaiPop (Blapples, GPL-3.0). Installé sans toucher à Hyprland ni à k
 
 Il est copié dans `~/.config/quickshell/sekaipop` et lancé par `sekaipop-shell.service` (avec `qs -p`, car le `shell.qml` de Unit-4 à la racine de `~/.config/quickshell` masque les configurations nommées).
 
+Verrouillage : hypridle appelle `~/.local/bin/verrou`. Sous SekaiPop, c'est son propre verrou (`qs ... ipc call lock lock`, un vrai `WlSessionLock`) ; sinon, ou si SekaiPop ne répond pas, hyprlock avec la configuration du thème. Ne pas lancer `ipc call idle link` : il réécrirait `hypridle.conf`.
+
 ## Thème Persona
 
 Shell : Persona-Quickshell (Yujonpradhananga, MIT), cloné hors des dotfiles :
