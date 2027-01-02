@@ -8,6 +8,7 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
 - `fontconfig/` : remplace les polices Ndot (propriétaires) par DotGothic16
 - `systemd/` : neutralisation de `awww-daemon`, `theme-restore.service`, `persona-shell.service`
 - `bin/` : le script `theme`, et le script `lanceur` (SUPER + Espace ouvre le menu du shell actif, Unit-4 ou Persona)
+- `selecteur` : ouvre le sélecteur de fonds du shell actif (`SUPER + P`) ; sous SekaiPop, le sien, pour ne pas ranimer skwd-wall
 - `icons/` : le curseur YoRHa (thème nier)
 	## Crédits
 	Curseur YoRHa : flèche tirée de Unit-4 (dépôt Moci-cu/unit-4, © 2026 samyns, licence MIT, texte dans `icons/.local/share/icons/YoRHa/LICENSE-unit-4`).

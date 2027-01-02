@@ -103,7 +103,7 @@ hl.window_rule({
 })
 
 -- Sélecteur de fonds d'écran : skwd-wall (remplace celui d'Unit-4)
-hl.bind("SUPER + P", hl.dsp.exec_cmd("skwd-wall-v2"))
+hl.bind("SUPER + P", hl.dsp.exec_cmd("~/.local/bin/selecteur"))
 -- Thème suivant (script ~/.local/bin/theme)
 hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("~/.local/bin/theme suivant"))
 -- Réglages Hyprland du thème en cours :
