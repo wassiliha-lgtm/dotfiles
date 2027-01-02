@@ -69,7 +69,7 @@ if [[ -f "$THEMES/$nom/wlogout.css" ]]; then
   ln -sf "$THEMES/$nom/wlogout.css" "$HOME/.config/wlogout/style.css"
 fi
 
-# hyprlock : la configuration du thème, sinon celle de Unit-4 (hypridle lit ~/.cache/hyprlock.conf)
+# hyprlock : la configuration du thème, sinon celle de Unit-4 (le script verrou l'utilise hors SekaiPop)
 if [[ -f "$THEMES/$nom/hyprlock.conf" ]]; then
   ln -sf "$THEMES/$nom/hyprlock.conf" "$HOME/.cache/hyprlock.conf"
 else
@@ -86,6 +86,8 @@ fi
 
 if [[ "$shell" == "unit4" ]]; then
   if ! systemctl --user is-active --quiet skwd-walld.service; then
+    # un démon lancé hors du service ferait doublon : on l'arrête avant
+    pkill -x skwd-walld || true
     systemctl --user start skwd-walld.service
     sleep 2
   fi
@@ -96,8 +98,11 @@ if [[ "$shell" == "unit4" ]]; then
     skwd-helm random --tag "$nom"
   fi
 else
-  # Les autres shells dessinent leur propre fond : on coupe skwd-wall
+  # Les autres shells dessinent leur propre fond : on coupe skwd-wall en entier.
+  # Le démon d'abord (service, puis un éventuel démon lancé à part), sinon il relancerait le dessin.
   systemctl --user stop skwd-walld.service
+  pkill -x skwd-walld || true
+  pkill -x skwd-wall-still || true
   systemctl --user start "$shell-shell.service"
 fi
 

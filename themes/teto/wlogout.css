@@ -1,0 +1,23 @@
+* { background-image: none; box-shadow: none; }
+window { background-color: rgba(9, 15, 13, 0.88); }
+button {
+    color: #d6f2ec;
+    background-color: #1a2421;
+    border: 2px solid #39c5bb;
+    border-radius: 14px;
+    margin: 12px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 22%;
+}
+button:focus, button:active, button:hover {
+    background-color: #39c5bb;
+    color: #090f0d;
+    border-color: #e86ba7;
+    outline-style: none;
+}
+#lock     { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
+#logout   { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
+#suspend  { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
+#reboot   { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }
+#shutdown { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
