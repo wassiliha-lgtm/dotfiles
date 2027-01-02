@@ -1,0 +1,9 @@
+[Unit]
+Description=awww pour le fond pscircle (thème NieR)
+PartOf=hyprland-session.target
+After=hyprland-session.target
+
+[Service]
+ExecStart=/usr/bin/awww-daemon
+Restart=on-failure
+RestartSec=2

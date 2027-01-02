@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # selecteur : ouvre le sélecteur de fonds du shell actif (Unit-4, Persona ou SekaiPop)
-# Sous SekaiPop et Persona, skwd-wall ne doit pas être lancé : il recouvrirait le fond du shell
+# Sous SekaiPop, Persona et le fond pscircle, skwd-wall ne doit pas être lancé : il recouvrirait le fond
 if systemctl --user is-active --quiet sekaipop-shell.service; then
   qs -p "$HOME/.config/quickshell/sekaipop/shell.qml" ipc call wallpaperpicker toggle
 elif systemctl --user is-active --quiet persona-shell.service; then
   notify-send "Fonds" "Persona gère son fond lui-même" 2>/dev/null || true
+elif systemctl --user is-active --quiet pscircle-fond.timer; then
+  notify-send "Fonds" "Le fond est l'arbre des processus (pscircle)" 2>/dev/null || true
 else
   skwd-wall-v2
 fi

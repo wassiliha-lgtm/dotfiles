@@ -1,0 +1,7 @@
+[Unit]
+Description=Fond pscircle (arbre des processus, thème NieR)
+After=awww-pscircle.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/pscircle-fond

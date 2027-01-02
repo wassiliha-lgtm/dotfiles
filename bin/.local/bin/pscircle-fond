@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# pscircle-fond : dessine l'arbre des processus aux couleurs de NieR et l'affiche en fond avec awww
+# Lancé toutes les minutes par pscircle-fond.timer, sous le thème NieR seulement
+# Réglé pour un écran 1366x768 : positions et tailles à revoir sur le PC principal
+set -euo pipefail
+
+SORTIE="$HOME/.cache/pscircle.png"
+TEMP="$HOME/.cache/pscircle-temp.png"
+
+# Pour retirer les fils du noyau (kworker...), ajouter : --root-pid=1
+pscircle --output="$TEMP" \
+  --output-width=1366 --output-height=768 \
+  --background-color=0B0906FF \
+  --tree-center=-90:0 \
+  --tree-radius-increment=70,55,45,38,32,28,25 \
+  --tree-font-size=9 \
+  --tree-font-face="Montserrat Light" \
+  --tree-font-color=C8B89AB4 \
+  --dot-radius=3 \
+  --dot-border-width=1 \
+  --dot-color-min=4A4234FF \
+  --dot-color-max=6E2A2AFF \
+  --dot-border-color-min=A09678FF \
+  --dot-border-color-max=C8B89AFF \
+  --link-width=1.2 \
+  --link-color-min=5A5240FF \
+  --link-color-max=A09678FF \
+  --toplists-font-size=10 \
+  --toplists-font-face="Montserrat Light" \
+  --toplists-font-color=C8B89AFF \
+  --toplists-pid-font-color=7A705AFF \
+  --toplists-bar-width=30 \
+  --toplists-bar-color=C8B89AFF \
+  --cpulist-center=400:-110 \
+  --memlist-center=400:110
+
+# On remplace l'image d'un coup, pour qu'awww ne lise jamais un fichier à moitié écrit
+mv "$TEMP" "$SORTIE"
+awww img "$SORTIE" --transition-type none

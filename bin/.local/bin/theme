@@ -84,18 +84,43 @@ if [[ -f "$THEMES/$nom/shell" ]]; then
   read -r shell < "$THEMES/$nom/shell"
 fi
 
+# Fond : skwd-wall par défaut sous Unit-4, ou "pscircle" si le fichier "fond" du thème le demande
+fond="skwd"
+if [[ -f "$THEMES/$nom/fond" ]]; then
+  read -r fond < "$THEMES/$nom/fond"
+fi
+
+# Un seul programme dessine le fond à la fois : hors pscircle, on arrête le minuteur et notre awww
+# (awww-pscircle, et non awww-daemon, que skwd-wall a neutralisé)
+if [[ "$fond" != "pscircle" ]]; then
+  systemctl --user stop pscircle-fond.timer awww-pscircle.service 2>/dev/null || true
+fi
+
 if [[ "$shell" == "unit4" ]]; then
-  if ! systemctl --user is-active --quiet skwd-walld.service; then
-    # un démon lancé hors du service ferait doublon : on l'arrête avant
+  if [[ "$fond" == "pscircle" ]]; then
+    # skwd-wall coupé en entier (pas de skwd-helm : il ranimerait le démon)
+    systemctl --user stop skwd-walld.service
     pkill -x skwd-walld || true
-    systemctl --user start skwd-walld.service
-    sleep 2
-  fi
-  systemctl --user start quickshell.service quickshell-ctrl.service
-  # Look et fond skwd-wall, seulement si le thème en a un
-  if [[ -f "$THEMES/$nom/manifest.json" ]]; then
-    skwd-helm import "$THEMES/$nom" --replace
-    skwd-helm random --tag "$nom"
+    pkill -x skwd-wall-still || true
+    systemctl --user start quickshell.service quickshell-ctrl.service
+    systemctl --user start awww-pscircle.service
+    sleep 1
+    systemctl --user start pscircle-fond.timer
+    # premier dessin tout de suite, sans attendre le minuteur
+    systemctl --user start pscircle-fond.service || true
+  else
+    if ! systemctl --user is-active --quiet skwd-walld.service; then
+      # un démon lancé hors du service ferait doublon : on l'arrête avant
+      pkill -x skwd-walld || true
+      systemctl --user start skwd-walld.service
+      sleep 2
+    fi
+    systemctl --user start quickshell.service quickshell-ctrl.service
+    # Look et fond skwd-wall, seulement si le thème en a un
+    if [[ -f "$THEMES/$nom/manifest.json" ]]; then
+      skwd-helm import "$THEMES/$nom" --replace
+      skwd-helm random --tag "$nom"
+    fi
   fi
 else
   # Les autres shells dessinent leur propre fond : on coupe skwd-wall en entier.
