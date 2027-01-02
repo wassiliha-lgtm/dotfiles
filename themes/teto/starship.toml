@@ -2,24 +2,24 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 add_newline = true
 format = """
-[♪ ](fg:#39c5bb)$directory$git_branch$git_status$cmd_duration
-[❯ ](bold fg:#39c5bb)"""
+[♪ ](fg:#e23b4e)$directory$git_branch$git_status$cmd_duration
+[❯ ](bold fg:#e23b4e)"""
 
 [directory]
-style = "bold fg:#86d6bf"
+style = "bold fg:#f27a86"
 truncation_length = 3
 format = "[$path]($style) "
 
 [git_branch]
 symbol = ""
-style = "fg:#a9cbe3"
+style = "fg:#e8c39e"
 format = "[sur $branch]($style) "
 
 [git_status]
-style = "fg:#e86ba7"
+style = "fg:#ff8fa3"
 format = "[$all_status$ahead_behind]($style) "
 
 [cmd_duration]
 min_time = 2000
-style = "fg:#a9cbe3"
+style = "fg:#e8c39e"
 format = "[$duration]($style) "
