@@ -9,6 +9,8 @@ Mes fichiers de config pour CachyOS + Hyprland, par-dessus le rice [Unit-4](http
 - `systemd/` : neutralisation de `awww-daemon`, `theme-restore.service`, `persona-shell.service`
 - `bin/` : le script `theme`, et le script `lanceur` (SUPER + Espace ouvre le menu du shell actif, Unit-4 ou Persona)
 - `icons/` : le curseur YoRHa (thème nier)
+	## Crédits
+	Curseur YoRHa : flèche tirée de Unit-4 (dépôt Moci-cu/unit-4, © 2026 samyns, licence MIT, texte dans `icons/.local/share/icons/YoRHa/LICENSE-unit-4`).
 - `fish/` et `fastfetch/` : message d'accueil fastfetch, invite Starship par thème
 - `yazi/` : la liste des thèmes de couleurs de yazi (`package.toml`)
 - `wlogout/` : les boutons du menu d'extinction (`layout`)
@@ -139,6 +141,8 @@ Pour en ajouter une nouvelle après un commit sur la branche `daelinf` :
     git format-patch main..daelinf --binary -o ~/dotfiles/patches/persona/
 
 ## Logos fastfetch (non inclus : images d'autres artistes)
+
+Curseur de Teto : `tetoW` (archive `teto curso.gz`), à extraire dans `~/.local/share/icons`.
 
 Une image par thème dans `~/assets-perso/fastfetch/<nom>.png` (par exemple `miku.png`, `nier.png`).
 Les styles `braille` et `ascii` demandent le paquet `chafa`. Leurs configurations sont `braille.jsonc` et `ascii.jsonc` dans le paquet `fastfetch`. Le script `theme` choisit la bonne et vide le cache de fastfetch.
